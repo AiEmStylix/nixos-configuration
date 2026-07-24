@@ -5,6 +5,20 @@
     enable = true;
     defaultEditor = true;
     viAlias = true;
+    colorschemes.catppuccin = {
+      enable = true;
+
+      settings = {
+        # Các tuỳ chọn: "latte" (sáng), "frappe", "macchiato", "mocha" (tối nhất)
+        flavour = "mocha";
+
+        transparent_background = false;
+        term_colors = true;
+        no_bold = false;
+        no_italic = false;
+        no_underline = false;
+      };
+    };
 
     globals.mapleader = " ";
     opts = {
@@ -19,7 +33,7 @@
 
     };
     plugins.lualine.enable = true;
-    colorschemes.catppuccin.enable = true;
+    plugins.web-devicons.enable = true;
 
     plugins.oil = {
       enable = true;
@@ -57,6 +71,10 @@
     };
 
     # LSP Server for code completion
+    plugins.flutter-tools = {
+      enable = true;
+    };
+
     plugins.lsp = {
       enable = true;
       servers.gopls.enable = true;

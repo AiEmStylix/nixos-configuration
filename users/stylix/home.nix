@@ -36,6 +36,11 @@
   };
 
   home.packages = with pkgs; [
+    android-studio-full
+    cairo
+    flutter
+    iredis
+    blender
     docker-compose
     usbutils
     aseprite
@@ -59,7 +64,6 @@
     cargo
     xwayland-satellite
     libreoffice
-    android-tools
     jdk
     teamviewer
     gemini-cli
@@ -100,11 +104,14 @@
     obs-studio
     gimp
     localsend
+    deskreen
 
     go
     openssl
     # Debugger
     lldb
+    opencode
+    cloudflared
   ];
 
   programs.direnv = {

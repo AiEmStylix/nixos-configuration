@@ -35,7 +35,14 @@
 
   # Enable libvirt
   virtualisation = {
-    libvirtd.enable = true;
+    libvirtd = {
+      enable = true;
+      qemu = {
+        package = pkgs.qemu_kvm;
+        runAsRoot = true;
+        swtpm.enable = true;
+      };
+    };
     podman.enable = true;
   };
   virtualisation.libvirtd.qemu.vhostUserPackages = [ pkgs.virtiofsd ];
@@ -171,6 +178,7 @@
     "flakes"
   ];
   environment.systemPackages = with pkgs; [
+    qemu
     inputs.look.packages.${pkgs.system}.default
     wget
     curl
