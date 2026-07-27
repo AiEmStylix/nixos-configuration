@@ -36,7 +36,6 @@
   };
 
   home.packages = with pkgs; [
-    android-studio-full
     cairo
     flutter
     iredis
@@ -119,6 +118,10 @@
     nix-direnv.enable = true;
     enableBashIntegration = true;
     enableZshIntegration = true;
+  };
+
+  programs.tmux = {
+    enable = true;
   };
   home.stateVersion = "25.05";
 }

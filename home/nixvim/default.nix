@@ -80,9 +80,12 @@
       servers.gopls.enable = true;
       servers.zls.enable = true;
       servers.clangd.enable = true;
+      servers.html.enable = true;
+      servers.templ.enable = true;
+      servers.sqls.enable = true;
+      servers.postgres_lsp.enable = true;
     };
 
-    plugins.tree-sitter.enable = true;
     plugins.nvim-autopairs = {
       enable = true;
     };

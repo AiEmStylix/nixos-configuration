@@ -1,4 +1,4 @@
-# Edit this configuration file to define what should be installed on
+# Ed/t this configuration file to define what should be installed on
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
@@ -11,10 +11,14 @@
 }:
 
 {
+
+  services.pcscd.enable = true;
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
   ];
+
+  nixpkgs.config.android_sdk.accept_license = true;
 
   # Nvidia configuration
   services.xserver.videoDrivers = [
@@ -23,9 +27,6 @@
   hardware.nvidia.open = true;
 
   programs.dconf.enable = true;
-
-  # Bootloader.
-  boot.loader.systemd-boot.enable = lib.mkForce false;
 
   boot.lanzaboote = {
     enable = true;
@@ -233,9 +234,8 @@
     68
     80
     443
-    53317
-    22787
     5173
+    8080
   ];
   networking.firewall.allowedUDPPorts = [
     53
@@ -245,6 +245,7 @@
     53317
     22787
     5173
+    8080
   ];
   # Or disable the firewall altogether.
   networking.firewall.enable = true;
