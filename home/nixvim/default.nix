@@ -82,7 +82,7 @@
       servers.clangd.enable = true;
       servers.html.enable = true;
       servers.templ.enable = true;
-      servers.sqls.enable = true;
+      #servers.sqls.enable = true;
       servers.postgres_lsp.enable = true;
     };
 

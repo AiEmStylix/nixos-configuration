@@ -51,6 +51,7 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  hardware.nvidia.powerManagement.enable = true;
 
   virtualisation.docker = {
     # Consider disabling the system wide Docker daemon
@@ -97,16 +98,21 @@
   ];
 
   # Enable nix-ld to run unpatched dynamic binaries
-  programs.nix-ld.enable = true;
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+      icu
+
+      cairo
+      pango
+    ];
+
+  };
 
   # Sets up libraries that standard binaries commonly need
-  programs.nix-ld.libraries = with pkgs; [
-    stdenv.cc.cc.lib # Required for libstdc++
-    zlib # Common compression lib
-    openssl # Common crypto lib
-    icu # Often needed by PHP/Dotnet tools
-  ];
-
   # Enable the X11 windowing system.
   services.xserver.enable = true;
 
