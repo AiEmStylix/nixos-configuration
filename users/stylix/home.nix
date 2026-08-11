@@ -28,6 +28,7 @@
     ../../home/ripgrep
     ../../home/brave
     # ../../home/zellij
+    ../../home/zoxide
   ];
 
   # Config dotfiles

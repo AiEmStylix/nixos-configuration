@@ -17,6 +17,11 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
   ];
+  systemd.oomd.enable = true;
+  boot.kernel.sysctl."kernel.sysrq" = 1;
+
+  zramSwap.enable = true;
+  boot.resumeDevice = "/dev/disk/by-uuid/b7fa1e8a-700e-4e98-86f9-ca02330dd53b";
 
   nixpkgs.config.android_sdk.accept_license = true;
 

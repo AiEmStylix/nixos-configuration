@@ -79,6 +79,7 @@
       enable = true;
       servers.gopls.enable = true;
       servers.zls.enable = true;
+      servers.vtsls.enable = true;
       servers.clangd.enable = true;
       servers.html.enable = true;
       servers.templ.enable = true;
