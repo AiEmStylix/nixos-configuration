@@ -3,7 +3,7 @@
     enable = true;
     settings = {
       user = {
-        name = "Stylix";
+        name = "v0idn1x";
         email = "anhduongfa@gmail.com";
       };
       init.defaultBranch = "main";

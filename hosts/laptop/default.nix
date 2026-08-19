@@ -102,21 +102,6 @@
     noto-fonts-cjk-sans
   ];
 
-  # Enable nix-ld to run unpatched dynamic binaries
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; [
-      stdenv.cc.cc.lib
-      zlib
-      openssl
-      icu
-
-      cairo
-      pango
-    ];
-
-  };
-
   # Sets up libraries that standard binaries commonly need
   # Enable the X11 windowing system.
   services.xserver.enable = true;
@@ -308,6 +293,25 @@
       PermitRootLogin = "no";
       # Cho phép đăng nhập bằng mật khẩu (nếu bạn chưa cài SSH Key)
     };
+  };
+
+  # Enable nix-ld to run unpatched dynamic binaries
+  programs.nix-ld = {
+    enable = true;
+    libraries = with pkgs; [
+      stdenv.cc.cc.lib
+      zlib
+      openssl
+      icu
+
+      cairo
+      pango
+
+      expat
+      nspr
+      nss
+    ];
+
   };
 
   # This value determines the NixOS release from which the default
