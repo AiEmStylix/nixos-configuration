@@ -66,17 +66,16 @@
     xwayland-satellite
     libreoffice
     jdk
-    teamviewer
     gemini-cli
     pnpm
     qimgv
     rustc
 
     #IDE
+    jetbrains-toolbox
     jetbrains.datagrip
     dbeaver-bin
-    jetbrains.clion
-    antigravity
+    antigravity-ide
     uv
 
     # Video Editor
@@ -111,8 +110,8 @@
     openssl
     # Debugger
     lldb
-    opencode
     cloudflared
+    dotenvx
   ];
 
   programs.direnv = {

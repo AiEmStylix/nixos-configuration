@@ -42,7 +42,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    look.url = "github:kunkka19xx/look?dir=apps/linows";
   };
 
   outputs =

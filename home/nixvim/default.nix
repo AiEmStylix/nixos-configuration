@@ -85,6 +85,11 @@
       servers.templ.enable = true;
       #servers.sqls.enable = true;
       servers.postgres_lsp.enable = true;
+      servers.rust_analyzer = {
+        enable = true;
+        installRustc = true;
+        installCargo = true;
+      };
     };
 
     plugins.nvim-autopairs = {

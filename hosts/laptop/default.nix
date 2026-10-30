@@ -11,6 +11,11 @@
 }:
 
 {
+  services.udev.extraRules = ''
+    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", TAG+="uaccess"
+  '';
+
+  programs.kdeconnect.enable = true;
 
   services.pcscd.enable = true;
   imports = [
@@ -52,6 +57,7 @@
     podman.enable = true;
   };
   virtualisation.libvirtd.qemu.vhostUserPackages = [ pkgs.virtiofsd ];
+  virtualisation.spiceUSBRedirection.enable = true;
   programs.virt-manager.enable = true;
 
   # Use latest kernel.
@@ -116,6 +122,11 @@
     variant = "";
   };
 
+  services.smartd = {
+    enable = true;
+    autodetect = true;
+  };
+
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
@@ -149,6 +160,7 @@
       "libvirtd"
       "qemu-libvirtd"
       "docker"
+      "dialout"
     ];
     packages = with pkgs; [
       #  thunderbird
@@ -168,6 +180,15 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "steam"
+      "steam-original"
+      "steam-unwrapped"
+      "steam-run"
+    ];
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   nix.settings.experimental-features = [
@@ -175,8 +196,8 @@
     "flakes"
   ];
   environment.systemPackages = with pkgs; [
+    smartmontools
     qemu
-    inputs.look.packages.${pkgs.system}.default
     wget
     curl
     git
@@ -232,6 +253,7 @@
     443
     5173
     8080
+    8081
   ];
   networking.firewall.allowedUDPPorts = [
     53
@@ -245,6 +267,39 @@
   ];
   # Or disable the firewall altogether.
   networking.firewall.enable = true;
+
+  networking = {
+    nameservers = [
+      "127.0.0.1"
+      "::1"
+    ];
+    networkmanager.dns = "none";
+  };
+
+  services.dnscrypt-proxy = {
+    enable = true;
+    # Settings reference:
+    # https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml
+    settings = {
+      ipv6_servers = true;
+      require_dnssec = true;
+      require_nolog = false;
+      require_nofilter = true;
+      # Add this to test if dnscrypt-proxy is actually used to resolve DNS requests
+      # query_log.file = "/var/log/dnscrypt-proxy/query.log";
+      sources.public-resolvers = {
+        urls = [
+          "https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md"
+          "https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md"
+        ];
+        cache_file = "/var/cache/dnscrypt-proxy/public-resolvers.md";
+        minisign_key = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3";
+      };
+
+      # You can choose a specific set of servers from https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
+      server_names = [ "cloudflare" ];
+    };
+  };
 
   services.geoclue2 = {
     enable = true;
@@ -295,14 +350,18 @@
     };
   };
 
+  services.teamviewer.enable = true;
+
   # Enable nix-ld to run unpatched dynamic binaries
   programs.nix-ld = {
     enable = true;
     libraries = with pkgs; [
+      libglvnd
       stdenv.cc.cc.lib
       zlib
       openssl
       icu
+      glib
 
       cairo
       pango
