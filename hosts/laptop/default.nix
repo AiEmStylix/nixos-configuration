@@ -15,7 +15,17 @@
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", TAG+="uaccess"
   '';
 
+  services.sunshine = {
+    enable = true;
+    autoStart = true;
+    capSysAdmin = true; # only needed for Wayland -- omit this when using with Xorg
+    openFirewall = true;
+  };
+
+  hardware.nvidia.modesetting.enable = true;
+
   programs.kdeconnect.enable = true;
+  programs.gamemode.enable = true;
 
   services.pcscd.enable = true;
   imports = [
@@ -33,8 +43,18 @@
   # Nvidia configuration
   services.xserver.videoDrivers = [
     "nvidia"
+    "amdgpu"
   ];
-  hardware.nvidia.open = true;
+  hardware.nvidia = {
+    open = true;
+    powerManagement.enable = true;
+    prime = {
+      offload.enableOffloadCmd = true;
+      offload.enable = true;
+      amdgpuBusId = "PCI:5@0:0:0";
+      nvidiaBusId = "PCI:1@0:0:0";
+    };
+  };
 
   programs.dconf.enable = true;
 
@@ -62,7 +82,6 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  hardware.nvidia.powerManagement.enable = true;
 
   virtualisation.docker = {
     # Consider disabling the system wide Docker daemon
@@ -161,6 +180,7 @@
       "qemu-libvirtd"
       "docker"
       "dialout"
+      "uinput"
     ];
     packages = with pkgs; [
       #  thunderbird

@@ -37,6 +37,8 @@
   };
 
   home.packages = with pkgs; [
+    w3m
+    mangohud
     go
     cairo
     flutter
