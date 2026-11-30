@@ -60,7 +60,6 @@
 
       nixosConfigurations = {
         laptop = nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs; };
           modules = [
             ./hosts/laptop
             spicetify-nix.nixosModules.spicetify

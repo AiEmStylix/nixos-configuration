@@ -5,7 +5,6 @@
 {
   config,
   pkgs,
-  inputs,
   lib,
   ...
 }:
@@ -15,15 +14,6 @@
     SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", TAG+="uaccess"
   '';
 
-  services.sunshine = {
-    enable = true;
-    autoStart = true;
-    capSysAdmin = true; # only needed for Wayland -- omit this when using with Xorg
-    openFirewall = true;
-  };
-
-  hardware.nvidia.modesetting.enable = true;
-
   programs.kdeconnect.enable = true;
   programs.gamemode.enable = true;
 
@@ -31,12 +21,18 @@
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
+    ./lanzaboote.nix
+    ./modules/i18n.nix
+    ./modules/audio.nix
+    ./modules/nvidia.nix
+    ./modules/qemu.nix
+    ./modules/docker.nix
+
+    ./modules/apps/steam.nix
+    ./modules/apps/sunshine.nix
   ];
   systemd.oomd.enable = true;
-  boot.kernel.sysctl."kernel.sysrq" = 1;
-
   zramSwap.enable = true;
-  boot.resumeDevice = "/dev/disk/by-uuid/b7fa1e8a-700e-4e98-86f9-ca02330dd53b";
 
   nixpkgs.config.android_sdk.accept_license = true;
 
@@ -45,48 +41,11 @@
     "nvidia"
     "amdgpu"
   ];
-  hardware.nvidia = {
-    open = true;
-    powerManagement.enable = true;
-    prime = {
-      offload.enableOffloadCmd = true;
-      offload.enable = true;
-      amdgpuBusId = "PCI:5@0:0:0";
-      nvidiaBusId = "PCI:1@0:0:0";
-    };
-  };
 
   programs.dconf.enable = true;
 
-  boot.lanzaboote = {
-    enable = true;
-    pkiBundle = "/var/lib/sbctl";
-  };
-  boot.loader.efi.canTouchEfiVariables = true;
-
-  # Enable libvirt
-  virtualisation = {
-    libvirtd = {
-      enable = true;
-      qemu = {
-        package = pkgs.qemu_kvm;
-        runAsRoot = true;
-        swtpm.enable = true;
-      };
-    };
-    podman.enable = true;
-  };
-  virtualisation.libvirtd.qemu.vhostUserPackages = [ pkgs.virtiofsd ];
-  virtualisation.spiceUSBRedirection.enable = true;
-  programs.virt-manager.enable = true;
-
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  virtualisation.docker = {
-    # Consider disabling the system wide Docker daemon
-    enable = true;
-  };
 
   networking.hostName = "laptop"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -104,24 +63,6 @@
   # Enable networking
   networking.networkmanager.enable = true;
 
-  # Set your time zone.
-  time.timeZone = "Asia/Ho_Chi_Minh";
-
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "vi_VN";
-    LC_IDENTIFICATION = "vi_VN";
-    LC_MEASUREMENT = "vi_VN";
-    LC_MONETARY = "vi_VN";
-    LC_NAME = "vi_VN";
-    LC_NUMERIC = "vi_VN";
-    LC_PAPER = "vi_VN";
-    LC_TELEPHONE = "vi_VN";
-    LC_TIME = "vi_VN";
-  };
-
   fonts.packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
@@ -135,12 +76,6 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
-  # Configure keymap in X11
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
   services.smartd = {
     enable = true;
     autodetect = true;
@@ -150,20 +85,6 @@
   services.printing.enable = true;
 
   # Enable sound with pipewire.
-  services.pulseaudio.enable = false;
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
-  };
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
@@ -187,7 +108,6 @@
     ];
 
   };
-
   # Install firefox.
   programs.firefox = {
     enable = true;
@@ -270,20 +190,11 @@
     67
     68
     80
-    443
-    5173
-    8080
-    8081
   ];
   networking.firewall.allowedUDPPorts = [
     53
     67
     68
-    5353
-    53317
-    22787
-    5173
-    8080
   ];
   # Or disable the firewall altogether.
   networking.firewall.enable = true;
@@ -294,31 +205,6 @@
       "::1"
     ];
     networkmanager.dns = "none";
-  };
-
-  services.dnscrypt-proxy = {
-    enable = true;
-    # Settings reference:
-    # https://github.com/DNSCrypt/dnscrypt-proxy/blob/master/dnscrypt-proxy/example-dnscrypt-proxy.toml
-    settings = {
-      ipv6_servers = true;
-      require_dnssec = true;
-      require_nolog = false;
-      require_nofilter = true;
-      # Add this to test if dnscrypt-proxy is actually used to resolve DNS requests
-      # query_log.file = "/var/log/dnscrypt-proxy/query.log";
-      sources.public-resolvers = {
-        urls = [
-          "https://raw.githubusercontent.com/DNSCrypt/dnscrypt-resolvers/master/v3/public-resolvers.md"
-          "https://download.dnscrypt.info/resolvers-list/v3/public-resolvers.md"
-        ];
-        cache_file = "/var/cache/dnscrypt-proxy/public-resolvers.md";
-        minisign_key = "RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3";
-      };
-
-      # You can choose a specific set of servers from https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/public-resolvers.md
-      server_names = [ "cloudflare" ];
-    };
   };
 
   services.geoclue2 = {
@@ -335,15 +221,6 @@
         set expandtab
       '';
     };
-  };
-
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-    dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-    extraCompatPackages = with pkgs; [
-      proton-ge-bin
-    ];
   };
 
   services.postgresql = {
@@ -399,5 +276,5 @@
   # this value at the release version of the first install of this system.
   # Before changing this value read the documentation for this option
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.05"; # Did you read the comment?
 }
