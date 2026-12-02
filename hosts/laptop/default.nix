@@ -199,14 +199,6 @@
   # Or disable the firewall altogether.
   networking.firewall.enable = true;
 
-  networking = {
-    nameservers = [
-      "127.0.0.1"
-      "::1"
-    ];
-    networkmanager.dns = "none";
-  };
-
   services.geoclue2 = {
     enable = true;
   };
