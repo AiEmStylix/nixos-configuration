@@ -46,10 +46,21 @@
 
   # Use latest kernel.
   boot.kernelPackages = pkgs.linuxPackages_latest;
+  # networking.networkmanager.wifi.backend = "iwd";
+  # networking.wireless = {
+  #   enable = lib.mkForce false;
+  #
+  #   iwd = {
+  #     enable = true;
+  #
+  #     settings = {
+  #       Network.EnableIPv6 = true;
+  #       Settings.AutoConnect = true;
+  #     };
+  #   };
+  # };
 
   networking.hostName = "laptop"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
   # Garbage collector
   nix.gc = {
     automatic = true;
@@ -60,11 +71,9 @@
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
-  # Enable networking
-  networking.networkmanager.enable = true;
-
   fonts.packages = with pkgs; [
     noto-fonts
+    nerd-fonts.jetbrains-mono 
     noto-fonts-cjk-sans
   ];
 
@@ -105,6 +114,7 @@
     ];
     packages = with pkgs; [
       #  thunderbird
+      impala
     ];
 
   };
@@ -113,6 +123,8 @@
     enable = true;
     package = pkgs.firefox-devedition;
   };
+
+  services.xserver.windowManager.oxwm.enable = true;
 
   # Install Zsh
   programs.zsh.enable = true;
@@ -137,12 +149,13 @@
   ];
   environment.systemPackages = with pkgs; [
     smartmontools
+    xorg-server
     qemu
     wget
     curl
     git
+    gh
     gnomeExtensions.appindicator
-    distrobox
     watchman
     android-studio
 
@@ -201,18 +214,6 @@
 
   services.geoclue2 = {
     enable = true;
-  };
-
-  programs.neovim = {
-    enable = true;
-    configure = {
-      customRC = ''
-        set tabstop=4
-        set shiftwidth=4
-        set softtabstop=4
-        set expandtab
-      '';
-    };
   };
 
   services.postgresql = {

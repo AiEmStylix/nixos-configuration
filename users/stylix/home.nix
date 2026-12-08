@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }:
 
@@ -10,7 +11,7 @@
 
   # Import home-manager module
   imports = [
-    ../../home/nixvim
+    #../../home/nixvim
     ../../home/zathura
     ../../home/nh
     ../../home/fcitx5
@@ -19,7 +20,7 @@
     ../../home/starship
     ../../home/gpg
     ../../home/git
-    # ../../home/neovim
+    ../../home/neovim
     ../../home/fuzzel
     ../../home/obsidian
     ../../home/fzf
@@ -32,6 +33,13 @@
   # Config dotfiles
   home.file = {
     ".config/niri".source = ../../home/niri;
+  };
+
+  programs.yazi = {
+    enable = true;
+    package = inputs.yazi.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+		  _7zz = pkgs._7zz-rar;  # Support for RAR extraction
+	  };
   };
 
   home.packages = with pkgs; [
@@ -66,7 +74,7 @@
     xwayland-satellite
     libreoffice
     jdk
-    gemini-cli
+    antigravity-cli
     pnpm
     qimgv
     rustc
@@ -124,5 +132,5 @@
   programs.tmux = {
     enable = true;
   };
-  home.stateVersion = "25.05";
+  home.stateVersion = "26.05";
 }
