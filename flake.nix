@@ -1,28 +1,11 @@
 {
-  description = "A very basic flake";
-
-  nixConfig = {
-    extra-substituters = [ "https://look.cachix.org" ];
-    extra-trusted-public-keys = [ "look.cachix.org-1:8elPCeSVBzlDZXqIRKBK9GyLIK/Hoe1xiWZF0ir7uX4=" ];
-  };
+  description = "My personal flake";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
       url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    spicetify-nix.url = "github:Gerg-L/spicetify-nix";
-
-    quickshell = {
-      url = "github:outfoxxed/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nur = {
-      url = "github:nix-community/NUR";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -42,18 +25,21 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    look.url = "github:kunkka19xx/look";
+    
+    yazi.url = "github:sxyazi/yazi";
   };
 
   outputs =
     inputs@{
       self,
       nixpkgs,
-      spicetify-nix,
       home-manager,
-      nur,
       nixvim,
       lanzaboote,
       oxwm,
+      look,
+      yazi,
       ...
     }:
     {
@@ -62,10 +48,20 @@
         laptop = nixpkgs.lib.nixosSystem {
           modules = [
             ./hosts/laptop
-            spicetify-nix.nixosModules.spicetify
             lanzaboote.nixosModules.lanzaboote
+            ({ pkgs, ... }: {
+						environment.systemPackages = [
+							(yazi.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
+								_7zz = pkgs._7zz-rar;  # Support for RAR extraction
+							})
+						];
+					})
 
-            nur.modules.nixos.default
+            look.nixosModules.default
+	    {
+	      programs.lookapp.enable = true;
+	    }
+
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
@@ -76,6 +72,7 @@
                 imports = [
                   ./users/stylix/home.nix
                   nixvim.homeModules.nixvim
+		  oxwm.homeManagerModules.default
                 ];
               };
             }
