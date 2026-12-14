@@ -47,6 +47,11 @@ require('nvim-autopairs').setup({
   disable_filetype = { 'TelescopePrompt' },
 })
 
+require("oil").setup()
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", {
+    desc = "Open parent directory",
+})
+
 vim.keymap.set('n', '<leader>f', function()
   vim.lsp.buf.format()
 end, { desc = 'Format code' })
@@ -72,6 +77,20 @@ vim.keymap.set('i', '<Tab>', function()
   end
   return '<Tab>'
 end, { expr = true, silent = true })
+
+vim.keymap.set("n", "<leader>b", function()
+    local file = vim.fn.expand("%")
+    local output = vim.fn.expand("%:r")
+
+    vim.cmd("write")
+
+    vim.cmd("!" .. "gcc -Wall -Wextra -g "
+        .. vim.fn.shellescape(file)
+        .. " -o "
+        .. vim.fn.shellescape(output))
+end, {
+    desc = "Compile current C file",
+})
 
 vim.o.pumheight = 5
 vim.o.pumborder = 'rounded'

@@ -37,6 +37,7 @@ in
       direnv-vim
 
       treesitter
+      oil-nvim
       nvim-autopairs
 
       todo-comments-nvim
