@@ -13,11 +13,19 @@
   nix.settings.auto-optimise-store = true;
   programs.gamemode.enable = true;
 
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+    priority = 100;
+  };
+
   services.pcscd.enable = true;
   imports = [
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./lanzaboote.nix
+    ./mmodules/gc.nix
     ./modules/i18n.nix
     ./modules/audio.nix
     ./modules/nvidia.nix
@@ -29,7 +37,6 @@
     ./modules/apps/sunshine.nix
   ];
   systemd.oomd.enable = true;
-  zramSwap.enable = true;
 
   nixpkgs.config.android_sdk.accept_license = true;
 
@@ -58,12 +65,6 @@
   # };
 
   networking.hostName = "laptop"; # Define your hostname.
-  # Garbage collector
-  nix.gc = {
-    automatic = true;
-    dates = "weekly";
-    options = "--delete-older-than 7d";
-  };
 
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
