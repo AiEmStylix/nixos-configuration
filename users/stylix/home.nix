@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   inputs,
   ...
@@ -38,17 +37,15 @@
   programs.yazi = {
     enable = true;
     package = inputs.yazi.packages.${pkgs.stdenv.hostPlatform.system}.default.override {
-		  _7zz = pkgs._7zz-rar;  # Support for RAR extraction
-	  };
+      _7zz = pkgs._7zz-rar; # Support for RAR extraction
+    };
   };
 
   home.packages = with pkgs; [
     w3m
     mangohud
     go
-    cairo
     flutter
-    iredis
     blender
     docker-compose
     usbutils
@@ -58,10 +55,10 @@
     curl
     vesktop
     telegram-desktop
-    chromium
 
     # Misc
     lazygit
+    rustdesk-flutter
     brightnessctl
     btop
     tree
@@ -71,51 +68,32 @@
     android-tools
     gcc # C compiler
     cargo
-    xwayland-satellite
     libreoffice
     jdk
     antigravity-cli
-    pnpm
     qimgv
-    rustc
+
+    # X11
+    xwayland-satellite
 
     #IDE
     jetbrains-toolbox
-    jetbrains.datagrip
+    datagrip
     dbeaver-bin
     antigravity-ide
     uv
 
-    # Video Editor
+    # Media and video editor
     davinci-resolve
     kdePackages.kdenlive
+    obs-studio
+    gimp
 
     # Film hosting
     vlc
     qbittorrent
-
-    #LSP and formatter
-    lua-language-server
-    rust-analyzer
-    rustfmt
-
-    #Api client
-    postman
-    yaak
-
-    # Run Time
-    nodejs
-    php
-    php84Packages.composer
-    laravel
-
-    obs-studio
-    gimp
     localsend
-    deskreen
 
-    go
-    openssl
     # Debugger
     lldb
     cloudflared

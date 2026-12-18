@@ -9,11 +9,8 @@
 }:
 
 {
-  services.udev.extraRules = ''
-    SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="1085", TAG+="uaccess"
-  '';
-
   programs.kdeconnect.enable = true;
+  nix.settings.auto-optimise-store = true;
   programs.gamemode.enable = true;
 
   services.pcscd.enable = true;
@@ -26,6 +23,7 @@
     ./modules/nvidia.nix
     ./modules/qemu.nix
     ./modules/docker.nix
+    ./modules/cuda.nix
 
     ./modules/apps/steam.nix
     ./modules/apps/sunshine.nix
@@ -72,7 +70,7 @@
 
   fonts.packages = with pkgs; [
     noto-fonts
-    nerd-fonts.jetbrains-mono 
+    nerd-fonts.jetbrains-mono
     noto-fonts-cjk-sans
   ];
 
