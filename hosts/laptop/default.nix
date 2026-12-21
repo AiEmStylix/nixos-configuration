@@ -25,7 +25,7 @@
     # Include the results of the hardware scan.
     ./hardware-configuration.nix
     ./lanzaboote.nix
-    ./mmodules/gc.nix
+    ./modules/gc.nix
     ./modules/i18n.nix
     ./modules/audio.nix
     ./modules/nvidia.nix
@@ -147,6 +147,7 @@
     "flakes"
   ];
   environment.systemPackages = with pkgs; [
+    nodejs
     smartmontools
     xorg-server
     qemu
@@ -213,21 +214,6 @@
 
   services.geoclue2 = {
     enable = true;
-  };
-
-  services.postgresql = {
-    settings = {
-      listen_addresses = "*";
-    };
-    package = pkgs.postgresql_18;
-    enable = true;
-    enableTCPIP = true;
-    authentication = pkgs.lib.mkOverride 10 ''
-      local all       all     scram-sha-256
-      host all all      ::1/128      scram-sha-256
-      host all all 127.0.0.1/32 scram-sha-256
-      host all postgres 127.0.0.1/32 scram-sha-256
-    '';
   };
 
   services.openssh = {

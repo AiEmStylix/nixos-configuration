@@ -29,8 +29,8 @@ in
       pkgs.nil
     ];
     plugins = with pkgs.vimPlugins; [
-
-      vim-airline
+      lualine-nvim
+      render-markdown-nvim
 
       plenary-nvim
       telescope-nvim

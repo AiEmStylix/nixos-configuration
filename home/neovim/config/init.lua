@@ -41,7 +41,11 @@ vim.lsp.enable("lua_ls")
 vim.lsp.enable("clangd")
 vim.lsp.enable("nil_ls")
 
+require('lualine').setup()
+
+require('render-markdown').enable()
 require("my-telescope")
+
 require('nvim-autopairs').setup({
   check_ts = true,
   disable_filetype = { 'TelescopePrompt' },
