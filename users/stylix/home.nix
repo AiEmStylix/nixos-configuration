@@ -82,6 +82,7 @@
     dbeaver-bin
     antigravity-ide
     uv
+    devenv
 
     # Media and video editor
     davinci-resolve

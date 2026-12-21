@@ -5,6 +5,7 @@ let
   treesitter = pkgs.vimPlugins.nvim-treesitter.withPlugins (
     p: with p; [
       tree-sitter-c
+      tree-sitter-go
       tree-sitter-rust
       tree-sitter-lua
       tree-sitter-haskell
@@ -27,6 +28,7 @@ in
       pkgs.lua-language-server
       pkgs.clang-tools
       pkgs.nil
+      pkgs.gopls
     ];
     plugins = with pkgs.vimPlugins; [
       lualine-nvim
