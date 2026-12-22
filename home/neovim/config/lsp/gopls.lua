@@ -115,6 +115,16 @@ return {
   settings = {
     gopls = {
       semanticTokens = true,
+
+      completeUnimported = true,
+      usePlaceholders = true,
+      staticcheck = true,
+
+      analyses = {
+        unusedparams = true,
+        unusedwrite = true,
+        useany = true,
+     },
     },
   },
 }
